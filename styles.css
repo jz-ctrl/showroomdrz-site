@@ -97,3 +97,11 @@ thead th{background:var(--cream)}
  .gallery{grid-template-columns:1fr}
 }
 @media print{.site-header,.sticky-call,.cta,.btn{display:none}body{padding-bottom:0}}
+
+/* Capability statement */
+.cap-stmt{border:2px solid var(--orange);border-radius:var(--r);padding:20px;margin:24px 0;background:var(--cream)}
+.cap-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cap-actions .btn{font-family:inherit}
+button.btn{cursor:pointer}
+.btn-secondary.cap-light{background:#fff}
+.cap-status{min-height:1.6em;font-weight:700;margin-bottom:0}

@@ -57,6 +57,7 @@
     <li><a href="/#reviews">Reviews</a></li>
     <li><a href="/#book">Book or quote</a></li>
     <li><a href="/government.html" aria-current="page">Government</a></li>
+    <li><a href="/government.html#capability-statement">Capability statement</a></li>
    </ul>
   </nav>
   <a class="btn btn-call-header" href="tel:+15594926329">Call 559-492-6329</a>
@@ -81,6 +82,16 @@
    </dl>
   </div>
   <p>California departments may award up to $249,999.99 to a certified Small Business after obtaining two certified Small Business quotes (Government Code section 14838.5). Please contact us to be included in your quote request.</p>
+  <section class="cap-stmt" id="capability-statement" aria-labelledby="cap-showroom-title">
+   <h2 id="cap-showroom-title">Capability statement</h2>
+   <p>Download our capability statement (PDF, December 2026). It lists our products, services, certifications, and how to reach us. You can also share it or copy its link.</p>
+   <div class="cap-actions">
+    <a class="btn btn-primary" href="/docs/showroom-doctor-z-capability-statement.pdf" download="ShowRoom-Doctor-Z-Capability-Statement.pdf" data-cap-download="ShowRoom Doctor Z">Download PDF<span class="sr">: ShowRoom Doctor Z Inc. capability statement</span></a>
+    <button type="button" class="btn btn-secondary" data-cap-share="/docs/showroom-doctor-z-capability-statement.pdf" data-cap-name="ShowRoom Doctor Z Inc. capability statement">Share<span class="sr">: ShowRoom Doctor Z Inc. capability statement</span></button>
+    <button type="button" class="btn btn-secondary" data-cap-copy="/docs/showroom-doctor-z-capability-statement.pdf" data-cap-name="ShowRoom Doctor Z Inc. capability statement">Copy link<span class="sr">: ShowRoom Doctor Z Inc. capability statement</span></button>
+   </div>
+   <p id="cap-status" class="cap-status" role="status" aria-live="polite"></p>
+  </section>
   <h2>NAICS codes on our SAM.gov registration</h2>
   <table>
    <caption>NAICS codes</caption>
@@ -132,10 +143,52 @@
 <footer class="site-footer">
  <div class="wrap">
   <p>ShowRoom Doctor Z Inc. | 1004 San Jose Ave, Suite 101, Clovis, CA 93612 | <a href="tel:+15594926329">559-492-6329</a> | <a href="mailto:drz@showroomdrz.com">drz@showroomdrz.com</a></p>
-  <p><a href="/government.html">Government contracting</a> | SAM.gov active | CAGE 25K02 | UEI LA62PCQL63D3</p>
+  <p><a href="/government.html">Government contracting</a> | <a href="/government.html#capability-statement">Capability statement (PDF)</a> | SAM.gov active | CAGE 25K02 | UEI LA62PCQL63D3</p>
   <p>Miracle Spritz is a pH 4.6 multi-surface cleaner. It is not a disinfectant or a pesticide.</p>
  </div>
 </footer>
 <a class="sticky-call" href="tel:+15594926329"><span class="sticky-label">Call now</span> <span class="sticky-num">559-492-6329</span></a>
+<script>
+(function () {
+  var status = document.getElementById("cap-status");
+  function say(msg) { if (status) { status.textContent = ""; setTimeout(function () { status.textContent = msg; }, 50); } }
+  function fullUrl(path) { return new URL(path, window.location.origin).href; }
+  function track(action, name) { if (typeof gtag === "function") { gtag("event", "capability_statement_" + action, { statement: name }); } }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); ok ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+  document.querySelectorAll("[data-cap-download]").forEach(function (a) {
+    a.addEventListener("click", function () { track("download", a.getAttribute("data-cap-download")); });
+  });
+  document.querySelectorAll("[data-cap-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var url = fullUrl(b.getAttribute("data-cap-copy"));
+      copyText(url).then(function () { say("Link copied"); track("copy_link", b.getAttribute("data-cap-name")); },
+        function () { say("Could not copy. The link is " + url); });
+    });
+  });
+  document.querySelectorAll("[data-cap-share]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var url = fullUrl(b.getAttribute("data-cap-share"));
+      var name = b.getAttribute("data-cap-name");
+      function fallback() {
+        copyText(url).then(function () { say("Link copied"); track("share_copy", name); },
+          function () { say("Could not copy. The link is " + url); });
+      }
+      if (navigator.share) {
+        navigator.share({ title: name, text: name, url: url }).then(function () { say("Shared"); track("share", name); },
+          function (err) { if (!err || err.name !== "AbortError") { fallback(); } });
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
